@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Assistant - Fintech Regulatory Compliance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-blue-600">🛡️ Compliance Assistant</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="#dashboard" class="text-gray-600 hover:text-blue-600">Dashboard</a>
+                    <a href="#regulations" class="text-gray-600 hover:text-blue-600">Regulations</a>
+                    <a href="#analyze" class="text-gray-600 hover:text-blue-600">Analyze</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl font-bold mb-4">Automated Regulatory Compliance for Fintech</h1>
+            <p class="text-xl mb-6">AI-powered compliance monitoring • Real-time updates • Risk scoring</p>
+            <button onclick="scrollToAnalyze()" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                Analyze Policy Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-3xl font-bold mb-8">Compliance Dashboard</h2>
+        
+        <!-- Loading State -->
+        <div id="loadingState" class="hidden text-center py-12">
+            <div class="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+            <p class="mt-4 text-gray-600">Analyzing your policy...</p>
+        </div>
+
+        <!-- Score Cards -->
+        <div id="scoreCards" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Cards will be populated dynamically -->
+        </div>
+
+        <!-- Overall Score -->
+        <div id="overallScore" class="bg-white rounded-lg shadow-md p-8 mb-8 hidden">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-semibold mb-2">Overall Compliance Score</h3>
+                    <p class="text-gray-600">Last analyzed: <span id="lastAnalyzed">-</span></p>
+                </div>
+                <div class="text-center">
+                    <div id="overallScoreValue" class="text-6xl font-bold text-green-600">-</div>
+                    <div id="riskBadge" class="mt-2 inline-block px-4 py-2 rounded-full text-sm font-semibold">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Analysis -->
+        <div id="detailedAnalysis" class="hidden">
+            <h3 class="text-2xl font-bold mb-6">Detailed Category Analysis</h3>
+            <div id="categoriesContainer"></div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="analyze" class="bg-white py-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-8 text-center">Analyze Your Policy</h2>
+            
+            <div class="bg-gray-50 rounded-lg p-8 border-2 border-dashed border-gray-300">
+                <form id="uploadForm" class="space-y-6">
+                    <div class="text-center">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <div class="mt-4">
+                            <label for="policyFile" class="cursor-pointer">
+                                <span class="mt-2 block text-sm font-medium text-gray-900">
+                                    Upload your compliance policy document
+                                </span>
+                                <input id="policyFile" name="policyFile" type="file" accept=".pdf" class="sr-only" onchange="handleFileSelect(event)">
+                                <span class="mt-2 block text-sm text-gray-500">PDF up to 10MB</span>
+                            </label>
+                        </div>
+                        <p id="fileName" class="mt-2 text-sm text-gray-600"></p>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition disabled:bg-gray-400 disabled:cursor-not-allowed" id="analyzeBtn" disabled>
+                            Analyze Policy
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Sample Policy Info -->
+            <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <p class="text-sm text-blue-800">
+                    💡 <strong>Tip:</strong> For demo purposes, you can upload any PDF. The system will analyze it against latest RBI/SEBI regulations.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Regulations Section -->
+    <section id="regulations" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-3xl font-bold mb-8">Latest Regulatory Updates</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="regulationsContainer">
+            <!-- Regulations will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Deadlines Section -->
+    <section class="bg-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-8">Upcoming Compliance Deadlines</h2>
+            
+            <div class="space-y-4" id="deadlinesContainer">
+                <!-- Deadlines will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">© 2025 Compliance Assistant. Built for Fintech Startups.</p>
+            <p class="text-sm text-gray-500 mt-2">Powered by AI • RBI & SEBI Compliant</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
